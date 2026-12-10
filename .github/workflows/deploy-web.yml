@@ -1,0 +1,48 @@
+# Builds the web app and deploys it to Cloudflare Pages. `release.yml` calls it once a release is
+# published. Run it by hand from the Actions tab to deploy without a release. `branch` is the
+# Pages branch, not a git one: `main` is the Pages project's production branch (the default for
+# projects made by direct upload); any other name is a preview with its own URL
+# (`<branch>.<project>.pages.dev`) that leaves production alone.
+#
+# Needs the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID and the variable
+# CLOUDFLARE_PAGES_PROJECT (the Pages project, which must already exist).
+name: Deploy web
+
+on:
+  workflow_call:
+    inputs:
+      branch:
+        type: string
+        default: main
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Pages branch (main is production, anything else a preview)
+        type: string
+        default: main
+
+jobs:
+  deploy:
+    name: Deploy the web app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=${{ inputs.branch }}

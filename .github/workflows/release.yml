@@ -1,5 +1,5 @@
 # Builds a release when a version tag is pushed (`pnpm release:tag 0.2.0` pushes `v0.2.0`), and
-# deploys the web app once it is published (job `web`).
+# deploys the web app once it is published (job `web`, which runs `deploy-web.yml`).
 #
 # Everything lands in a DRAFT release: the Windows installer, the macOS disk image, the Ubuntu
 # .deb, the AppImage, the Arch package, the updater signatures and `latest.json`. Its description
@@ -213,25 +213,5 @@ jobs:
     name: Deploy the web app
     needs: publish
     if: vars.CLOUDFLARE_PAGES_PROJECT != ''
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 12
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      - run: pnpm build
-
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
+    uses: ./.github/workflows/deploy-web.yml
+    secrets: inherit
