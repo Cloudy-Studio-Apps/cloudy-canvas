@@ -9,7 +9,8 @@ Cloudy Canvas (by DarkRedgm) is a desktop-first Figma + FigJam app built with Ta
 ```sh
 pnpm install
 pnpm tauri dev      # desktop app
-pnpm dev            # frontend only in a browser (native dialogs unavailable)
+pnpm dev            # frontend only in a browser (files kept in IndexedDB); `pnpm build` makes
+                    # the web app in dist/, deployed to Cloudflare Pages by release.yml
 pnpm lint           # ESLint (flat config, eslint.config.js) + scripts/check-modules.mjs
                     # + scripts/check-locales.mjs + scripts/changelog/check-changelog.mjs
 pnpm typecheck      # tsc for app + vite config (noEmit)

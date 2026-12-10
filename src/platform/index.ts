@@ -18,6 +18,7 @@ export { openExternal } from "./open-external";
 export { revealFile } from "./reveal-file";
 export { secretStore } from "./secret-store";
 export { storage } from "./storage";
+export { filesKeptInApp } from "./files-kept-in-app";
 export { TauriAgentChannel } from "./tauri-agent-channel";
 export { TauriStorage } from "./tauri-storage";
 export type * from "./image-file.types";

@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { Copy, FolderOpen, Trash2 } from "lucide-react";
 
-import { clipboard, revealFile, storage } from "@platform";
-import { isAndroidPlatform, tCommon } from "@shared/core";
+import { clipboard, filesKeptInApp, revealFile, storage } from "@platform";
+import { tCommon } from "@shared/core";
 import { useAutosaveStore } from "@shared/stores/autosave-store";
 import { useRecentFilesStore } from "@shared/stores/recent-files-store";
 import { notifyError, toast } from "@shared/stores/toast-store";
@@ -34,8 +34,8 @@ export function FilesSection() {
   const showLocation = (path: string) =>
     void revealFile(path).catch((error: unknown) => notifyError(t("errors.folderFailed"), error));
 
-  // Android keeps files in the app: there's no folder to show, and the list is the files.
-  if (isAndroidPlatform()) {
+  // Where the app keeps the files, there's no folder to show, and the list is the files.
+  if (filesKeptInApp()) {
     return (
       <SettingsSection id="files" title={t("nav.files")} description={t("files.description")}>
         <div className="flex items-start justify-between gap-4">

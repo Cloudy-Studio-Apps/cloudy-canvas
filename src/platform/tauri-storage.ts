@@ -15,7 +15,6 @@ import {
   CURRENT_FORMAT_VERSION,
   FILE_EXTENSIONS,
   fileNameFromPath,
-  fileTypeFromPath,
   isAndroidPlatform,
   isFileInfo,
   type FileInfo,
@@ -23,6 +22,7 @@ import {
   type FileType,
   type Storage,
 } from "@shared/core";
+import { fileEntry, requireFileType, uniqueFiles } from "./storage-index";
 import { renameWithRetry } from "./rename-with-retry";
 import type { IndexEdit } from "./tauri-storage.types";
 import { writeAtomic } from "./write-atomic";
@@ -236,34 +236,6 @@ export class TauriStorage implements Storage {
   }
 }
 
-/**
- * The index entry for a file just written, keeping when it was first recorded. Its title and
- * description come from `meta`, or are kept from `previous` when the save didn't say.
- */
-function fileEntry(
-  id: string,
-  name: string,
-  type: FileType,
-  path: string,
-  previous: FileInfo | undefined,
-  meta: FileMeta | undefined,
-): FileInfo {
-  const now = new Date().toISOString();
-  const { title, description, projectId } = meta ?? previous ?? {};
-  return {
-    ...(title && { title }),
-    ...(description && { description }),
-    ...(projectId && { projectId }),
-    id,
-    name,
-    type,
-    path,
-    createdAt: previous?.createdAt ?? now,
-    updatedAt: now,
-    formatVersion: CURRENT_FORMAT_VERSION,
-  };
-}
-
 /** Whether the list is the only way back to a file: a draft, or anything on Android. */
 function onlyInList(file: FileInfo): boolean {
   return !!file.draft || isAndroidPlatform();
@@ -276,24 +248,6 @@ async function removeOwnFile(path: string): Promise<void> {
   } catch (error) {
     console.error("[storage] Couldn't delete the file.", error);
   }
-}
-
-function requireFileType(path: string): FileType {
-  const type = fileTypeFromPath(path);
-  if (!type) throw new Error(`Not a Cloudy Canvas file: ${path}`);
-  return type;
-}
-
-/** Keeps the first (newest) entry for each id and each path. */
-function uniqueFiles(files: FileInfo[]): FileInfo[] {
-  const ids = new Set<string>();
-  const paths = new Set<string>();
-  return files.filter((file) => {
-    if (ids.has(file.id) || paths.has(file.path)) return false;
-    ids.add(file.id);
-    paths.add(file.path);
-    return true;
-  });
 }
 
 async function thumbnailPath(id: string): Promise<string> {

@@ -5,6 +5,12 @@ What changes in each version of Cloudy Canvas. The Spanish translation is in
 
 ## Unreleased
 
+### New
+
+- Cloudy Canvas now runs in the browser too: boards and designs are kept in the browser, with
+  autosave and recent files, and you can open a file from your computer or download a copy of any
+  of them.
+
 ## 0.10.1 - 2026-12-10
 
 ### Fixed

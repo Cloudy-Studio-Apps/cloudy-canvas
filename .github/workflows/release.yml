@@ -1,4 +1,5 @@
-# Builds a release when a version tag is pushed (`pnpm release:tag 0.2.0` pushes `v0.2.0`).
+# Builds a release when a version tag is pushed (`pnpm release:tag 0.2.0` pushes `v0.2.0`), and
+# deploys the web app once it is published (job `web`).
 #
 # Everything lands in a DRAFT release: the Windows installer, the macOS disk image, the Ubuntu
 # .deb, the AppImage, the Arch package, the updater signatures and `latest.json`. Its description
@@ -204,3 +205,33 @@ jobs:
         run: |
           gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" \
             -F draft=false -f make_latest=true --silent
+
+  # The browser build, on Cloudflare Pages, once the release is out. Off until the repository
+  # variable CLOUDFLARE_PAGES_PROJECT names the Pages project; needs the secrets
+  # CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit) and CLOUDFLARE_ACCOUNT_ID.
+  web:
+    name: Deploy the web app
+    needs: publish
+    if: vars.CLOUDFLARE_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm build
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { CanvasEngine } from "@canvas";
-import { FILE_EXTENSIONS, isAndroidPlatform, type FileInfo } from "@shared/core";
-import { exportFile, saveCanvasFileDialog } from "@platform";
+import { FILE_EXTENSIONS, type FileInfo } from "@shared/core";
+import { exportFile, filesKeptInApp, saveCanvasFileDialog } from "@platform";
 import { useAutosaveStore } from "@shared/stores/autosave-store";
 import { notifyError } from "@shared/stores/toast-store";
 import { useTabContext, useTabParam } from "../tabs/tab-context";
@@ -133,8 +133,8 @@ export function useCanvasFileSaver<O extends object>(
     async (asNew: boolean): Promise<boolean> => {
       const current = infoRef.current;
       const name = engine.doc.meta().title || (current?.name ?? untitled);
-      // Android keeps the file in the app, so saving elsewhere is handing out a copy.
-      if (asNew && isAndroidPlatform()) {
+      // Where the app keeps the file, saving elsewhere is handing out a copy.
+      if (asNew && filesKeptInApp()) {
         const data = encode(engine.doc) as BlobPart;
         return exportFile(new Blob([data]), name, {
           extension: FILE_EXTENSIONS[type],

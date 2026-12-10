@@ -95,7 +95,7 @@ For other systems, see [Tauri's prerequisites](https://v2.tauri.app/start/prereq
 ```sh
 pnpm install
 pnpm tauri dev      # the desktop app
-pnpm dev            # the frontend alone in a browser (native dialogs unavailable)
+pnpm dev            # the frontend alone in a browser (files kept in IndexedDB)
 pnpm lint           # ESLint
 pnpm typecheck      # TypeScript
 pnpm format         # Prettier (format:check to verify)

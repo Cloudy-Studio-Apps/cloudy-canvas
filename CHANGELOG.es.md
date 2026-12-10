@@ -5,6 +5,12 @@ Lo que cambia en cada versión de Cloudy Canvas. La versión en inglés está en
 
 ## Sin publicar
 
+### Novedades
+
+- Cloudy Canvas ahora también funciona en el navegador: los tableros y diseños se guardan en el
+  navegador, con autoguardado y archivos recientes, y puedes abrir un archivo de tu ordenador o
+  descargar una copia de cualquiera de ellos.
+
 ## 0.10.1 - 2026-12-10
 
 ### Correcciones

@@ -14,18 +14,19 @@ import {
   clipboard,
   confirmDelete,
   exportFile,
+  filesKeptInApp,
   projectsSupported,
   revealFile,
   storage,
 } from "@platform";
-import { FILE_EXTENSIONS, isAndroidPlatform, type FileInfo } from "@shared/core";
+import { FILE_EXTENSIONS, type FileInfo } from "@shared/core";
 import { useRecentFilesStore } from "@shared/stores/recent-files-store";
 import { notifyError, toast } from "@shared/stores/toast-store";
 import { useAddToProject } from "@pages/shared/add-to-project";
 import type { FileAction, FileActionsOptions } from "./use-file-actions.types";
 import { t } from "./home.i18n";
 
-/** Hands out a copy of a file the app keeps (Android has no folder of them to go to). */
+/** Hands out a copy of a file the app keeps (Android and the browser have no folder of them to go to). */
 async function saveCopy({ id, name, type }: FileInfo): Promise<void> {
   const data = (await storage.load(id)) as BlobPart;
   await exportFile(new Blob([data]), name, { extension: FILE_EXTENSIONS[type], label: name });
@@ -38,7 +39,7 @@ export function useFileActions({ file, missing, onOpen }: FileActionsOptions): F
   const addToProject = useAddToProject();
 
   return useMemo(() => {
-    const android = isAndroidPlatform();
+    const android = filesKeptInApp();
     const copyPath: FileAction = {
       id: "copy-path",
       label: t("actions.copyPath"),
@@ -49,7 +50,7 @@ export function useFileActions({ file, missing, onOpen }: FileActionsOptions): F
           (error: unknown) => notifyError(t("actions.copyFailed"), error),
         ),
     };
-    // On Android the list is the only way to a file, so leaving it deletes it.
+    // Where the app keeps the files, the list is the only way to one, so leaving it deletes it.
     const remove: FileAction = android
       ? {
           id: "forget",
