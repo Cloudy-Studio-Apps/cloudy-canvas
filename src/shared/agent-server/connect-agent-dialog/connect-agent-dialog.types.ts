@@ -35,6 +35,9 @@ export interface AgentClientSetupProps {
   url: string | null;
 }
 
+/** Where a terminal command adds the server: every folder, or the one it runs in. */
+export type AgentSetupScope = "global" | "folder";
+
 export interface ManualSetupProps {
   url: string | null;
 }

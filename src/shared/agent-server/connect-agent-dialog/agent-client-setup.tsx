@@ -1,12 +1,14 @@
+import { useState } from "react";
 import { Check, ExternalLink, Plus } from "lucide-react";
 
 import { Button } from "@shared/ui/components/ui/button";
+import { SegmentedControl } from "@shared/ui/kit";
 import { AgentClientIconView } from "../agent-client-icon";
 import { installInAgent } from "../copy-agent-setup";
 import { CopyRow } from "../copy-row";
 import { useAgentConfig } from "../use-agent-config";
 import { NO_URL } from "./no-url";
-import type { AgentClientSetupProps } from "./connect-agent-dialog.types";
+import type { AgentClientSetupProps, AgentSetupScope } from "./connect-agent-dialog.types";
 import { t } from "../agent-server.i18n";
 
 /**
@@ -18,8 +20,11 @@ export function AgentClientSetup({ client, url }: AgentClientSetupProps) {
   const detected = config.state === "ready" || config.state === "installed";
   const oneClick = Boolean(client.installLink) || detected;
   const addTo = t("connect.addTo", { client: client.label });
+  const [scope, setScope] = useState<AgentSetupScope>("global");
+  const snippet =
+    scope === "folder" && client.folderSnippet ? client.folderSnippet : client.snippet;
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       <div className="flex items-center gap-3">
         <AgentClientIconView icon={client.icon} />
         <div className="min-w-0 flex-1">
@@ -47,9 +52,29 @@ export function AgentClientSetup({ client, url }: AgentClientSetupProps) {
           </Button>
         )}
       </div>
+      {client.folderSnippet && (
+        <SegmentedControl
+          label={t("connect.scope.label")}
+          value={scope}
+          onChange={setScope}
+          size="sm"
+          options={[
+            {
+              value: "global",
+              label: t("connect.scope.global"),
+              title: t("connect.scope.globalHint"),
+            },
+            {
+              value: "folder",
+              label: t("connect.scope.folder"),
+              title: t("connect.scope.folderHint"),
+            },
+          ]}
+        />
+      )}
       <CopyRow
         label={client.snippetLabel}
-        value={client.snippet(url ?? NO_URL)}
+        value={snippet(url ?? NO_URL)}
         hint={oneClick ? client.where : undefined}
         disabled={!url}
       />

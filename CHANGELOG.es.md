@@ -11,6 +11,12 @@ Lo que cambia en cada versión de Cloudy Canvas. La versión en inglés está en
   navegador, con autoguardado y archivos recientes, y puedes abrir un archivo de tu ordenador o
   descargar una copia de cualquiera de ellos.
 
+### Mejoras
+
+- Al conectar Claude Code o Gemini CLI copiando el comando de terminal, ahora puedes elegir
+  añadir Cloudy Canvas de forma global, para que funcione en todas las carpetas en las que abras el
+  agente, o solo en la carpeta actual. Global es ahora la opción por defecto.
+
 ## 0.10.1 - 2026-12-10
 
 ### Correcciones

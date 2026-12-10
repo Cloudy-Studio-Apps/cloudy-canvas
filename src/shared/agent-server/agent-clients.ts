@@ -32,7 +32,8 @@ export const AGENT_CLIENTS: readonly AgentClient[] = [
     icon: siClaudecode,
     snippetLabel: t("clients.terminalCommand"),
     where: t("clients.runTerminal"),
-    snippet: (url) => `claude mcp add --transport http ${SERVER_NAME} ${url}`,
+    snippet: (url) => `claude mcp add --transport http --scope user ${SERVER_NAME} ${url}`,
+    folderSnippet: (url) => `claude mcp add --transport http ${SERVER_NAME} ${url}`,
     // The user-scope servers `claude mcp add --scope user` writes.
     configFile: {
       base: "home",
@@ -88,7 +89,8 @@ export const AGENT_CLIENTS: readonly AgentClient[] = [
     icon: siGooglegemini,
     snippetLabel: t("clients.terminalCommand"),
     where: t("clients.runTerminal"),
-    snippet: (url) => `gemini mcp add --transport http ${SERVER_NAME} ${url}`,
+    snippet: (url) => `gemini mcp add --transport http --scope user ${SERVER_NAME} ${url}`,
+    folderSnippet: (url) => `gemini mcp add --transport http ${SERVER_NAME} ${url}`,
   },
   {
     id: "claude-desktop",

@@ -25,8 +25,10 @@ export interface AgentClient {
   snippetLabel: string;
   /** Where the snippet goes, shown under it and in the copied toast. */
   where: string;
-  /** The setup for the server at `url`. */
+  /** The setup for the server at `url`: for every folder, when the app tells them apart. */
   snippet(url: string): string;
+  /** The setup for the folder it's run in only, when the app has one (the setup offers both). */
+  folderSnippet?(url: string): string;
   /** A link that installs the server in the app in one click, when the app has one. */
   installLink?(url: string): string;
   /** The app's config file, which the app adds the server to in one click when the app is installed. */

@@ -57,7 +57,14 @@
       "body": "Any agent that speaks MCP can connect. Add a server named {name} with the {transport} transport, no authentication, at this URL. It only accepts connections from this computer.",
       "serverUrl": "Server URL"
     },
-    "added": "Added to {client}"
+    "added": "Added to {client}",
+    "scope": {
+      "label": "Where to add it",
+      "global": "Global",
+      "globalHint": "Every folder you start the agent in",
+      "folder": "This folder",
+      "folderHint": "Only the folder you run the command in"
+    }
   },
   "clients": {
     "terminalCommand": "Terminal command",

@@ -11,6 +11,12 @@ What changes in each version of Cloudy Canvas. The Spanish translation is in
   autosave and recent files, and you can open a file from your computer or download a copy of any
   of them.
 
+### Improved
+
+- When you connect Claude Code or Gemini CLI by copying the terminal command, you can now choose
+  to add Cloudy Canvas globally, so it works in every folder you open the agent in, or only in the
+  current folder. Global is now the default.
+
 ## 0.10.1 - 2026-12-10
 
 ### Fixed

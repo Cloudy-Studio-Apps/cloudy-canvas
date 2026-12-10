@@ -57,7 +57,14 @@
       "body": "Cualquier agente que hable MCP puede conectarse. Añade un servidor llamado {name} con el transporte {transport}, sin autenticación, en esta URL. Solo acepta conexiones de esta computadora.",
       "serverUrl": "URL del servidor"
     },
-    "added": "Añadido a {client}"
+    "added": "Añadido a {client}",
+    "scope": {
+      "label": "Dónde añadirlo",
+      "global": "Global",
+      "globalHint": "Todas las carpetas en las que abras el agente",
+      "folder": "Esta carpeta",
+      "folderHint": "Solo la carpeta en la que ejecutes el comando"
+    }
   },
   "clients": {
     "terminalCommand": "Comando de terminal",
