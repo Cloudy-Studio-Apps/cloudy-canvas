@@ -121,6 +121,7 @@ export {
   DocumentHistory,
   LOCAL_ORIGIN,
   ReadOnlyDocumentError,
+  repairGeometry,
 } from "./document";
 export { ActorWorkspace, followEdit, showArea, withAspect, withExportCopy } from "./workspace";
 export { HOST_ORIGIN, ShareGuest, ShareHost } from "./share";

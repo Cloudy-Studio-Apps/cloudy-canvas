@@ -9,3 +9,4 @@ export { DocumentHistory } from "./document-history";
 export { isLibraryAsset } from "./is-library-asset";
 export { actorDocument } from "./actor-document";
 export { ReadOnlyDocumentError } from "./read-only-error";
+export { repairGeometry } from "./repair-geometry";

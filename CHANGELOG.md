@@ -5,6 +5,12 @@ What changes in each version of Cloudy Canvas. The Spanish translation is in
 
 ## Unreleased
 
+### Fixed
+
+- Boards and designs that opened blank and didn't show anything you added now repair themselves
+  when they open: an item saved without a size or position no longer breaks the whole file, and
+  the items it had hidden reappear in rows below the rest of your work.
+
 ## 0.10.0 - 2026-11-16
 
 ### New

@@ -1,4 +1,4 @@
-import { CanvasDocument, type ElementKinds } from "@canvas";
+import { CanvasDocument, repairGeometry, type ElementKinds } from "@canvas";
 
 import type { DesignToolOptions } from "../design-options.types";
 import { decodeDesignFile } from "./design-file";
@@ -14,6 +14,7 @@ export function openDesignDocument(
   migrations: readonly DesignMigration[],
 ): CanvasDocument {
   const doc = CanvasDocument.fromUpdate(kinds, decodeDesignFile(bytes));
+  repairGeometry(doc, kinds);
   for (const migration of migrations) migration.migrate(doc);
   return doc;
 }

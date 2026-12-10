@@ -1,4 +1,4 @@
-import { CanvasDocument, type ElementKinds } from "@canvas";
+import { CanvasDocument, repairGeometry, type ElementKinds } from "@canvas";
 
 import type { BoardToolOptions } from "../board-options.types";
 import { decodeBoardFile } from "./board-file";
@@ -14,6 +14,7 @@ export function openBoardDocument(
   migrations: readonly BoardMigration[],
 ): CanvasDocument {
   const doc = CanvasDocument.fromUpdate(kinds, decodeBoardFile(bytes));
+  repairGeometry(doc, kinds);
   for (const migration of migrations) migration.migrate(doc);
   return doc;
 }

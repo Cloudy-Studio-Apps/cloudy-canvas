@@ -5,6 +5,12 @@ Lo que cambia en cada versión de Cloudy Canvas. La versión en inglés está en
 
 ## Sin publicar
 
+### Correcciones
+
+- Los tableros y diseños que se abrían en blanco y no mostraban nada de lo que añadías ahora se
+  reparan al abrirlos: un elemento guardado sin tamaño o posición ya no estropea todo el archivo,
+  y los elementos que había ocultado vuelven a aparecer en filas debajo del resto de tu trabajo.
+
 ## 0.10.0 - 2026-11-16
 
 ### Novedades
