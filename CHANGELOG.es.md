@@ -5,6 +5,8 @@ Lo que cambia en cada versión de Cloudy Canvas. La versión en inglés está en
 
 ## Sin publicar
 
+## 0.10.1 - 2026-12-10
+
 ### Correcciones
 
 - Los tableros y diseños que se abrían en blanco y no mostraban nada de lo que añadías ahora se

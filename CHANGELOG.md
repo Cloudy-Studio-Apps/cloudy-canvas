@@ -5,6 +5,8 @@ What changes in each version of Cloudy Canvas. The Spanish translation is in
 
 ## Unreleased
 
+## 0.10.1 - 2026-12-10
+
 ### Fixed
 
 - Boards and designs that opened blank and didn't show anything you added now repair themselves
